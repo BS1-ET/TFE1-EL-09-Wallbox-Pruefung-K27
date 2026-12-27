@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFE 1 · EL · Prüfen und Übergeben</title>
+<script src="https://bs1-et.github.io/BS1-Schaltseite/frei.js" data-standard="gesperrt"></script>
+<style>
+:root{--rot:#C62828;--akz:#5d4037;--dunkel:#222;--grau:#666;--hell:#f5f5f5;--gruen:#2e7d32;--blau:#1565c0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dunkel);background:#fafafa;line-height:1.45}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:3px solid var(--rot)}
+header img{height:58px}
+header .t small{color:var(--rot);font-weight:bold;font-size:.8rem;display:block}
+header h1{margin:2px 0 0;font-size:1.35rem}
+main{max-width:1080px;margin:0 auto;padding:18px}
+.intro{background:#fff;border-left:5px solid var(--akz);padding:12px 16px;margin-bottom:18px}
+.ki{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layout-karte .board{grid-template-columns:repeat(4,1fr)}
+.layout-kanban .board{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.board,.layout-karte .board,.layout-kanban .board{grid-template-columns:1fr}}
+.st{background:#fff;border:2px solid #ddd;border-radius:14px;padding:16px 14px 30px;position:relative;min-height:170px}
+.layout-karte .st{border-radius:50% 50% 14px 14px / 30px 30px 14px 14px}
+.layout-pass .st{border-style:dashed}
+.layout-mappe .st{border-radius:4px 14px 14px 14px;border-top:10px solid var(--akz)}
+.layout-laborbuch .st{background:repeating-linear-gradient(#fff,#fff 23px,#e3f2fd 24px)}
+.st h2{margin:0 0 6px;font-size:1.05rem}
+.st .nr{position:absolute;top:-13px;left:14px;background:var(--akz);color:#fff;border-radius:50%;min-width:28px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.st .tag{position:absolute;top:-11px;right:12px;background:#fff;border:1px solid var(--akz);color:var(--akz);border-radius:10px;font-size:.72rem;padding:1px 8px}
+.st.locked{opacity:.5;filter:grayscale(1)}
+.st.locked a,.st.locked button,.st.locked input{pointer-events:none}
+.st.locked::after{content:"🔒 gesperrt – erst den Test davor bestehen";position:absolute;bottom:8px;left:14px;font-size:.78rem;color:var(--grau)}
+.st.done{border-color:var(--gruen)}
+.st ul{margin:6px 0 0;padding-left:18px}
+.st a{color:var(--blau)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--hell);margin-top:6px}
+.badge.ok{background:#e8f5e9;color:var(--gruen);font-weight:bold}
+.stempel{display:block;margin-top:8px;font-size:.85rem}
+button{background:var(--akz);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:.95rem;cursor:pointer;margin:2px 0}
+button.sek{background:#555}
+#quiz{display:none;background:#fff;border:2px solid var(--akz);border-radius:14px;padding:18px;margin-top:18px}
+.frage{border-bottom:1px solid #eee;padding:10px 0}
+.frage label{display:block;margin:3px 0;cursor:pointer}
+.fb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:6px;display:none}
+.fb.r{background:#e8f5e9;display:block}.fb.f{background:#ffebee;display:block}
+.koord{font-size:.75rem;color:var(--grau)}
+table.ausw,table.t{border-collapse:collapse;margin-top:10px}
+table.ausw td,table.ausw th,table.t td,table.t th{border:1px solid #ccc;padding:4px 10px;font-size:.9rem;text-align:left}
+input[type=text]{width:130px;padding:4px}
+.extra{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin-top:18px}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid #ccc;color:var(--grau);font-size:.75rem;display:flex;justify-content:space-between}
+body{overflow-wrap:anywhere}</style>
+</head>
+<body class="layout-mappe">
+<header>
+  <img src="logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="t"><small>EL · LG 4 · TFE 1</small><h1>Ladepunkt prüfen und übergeben – Prüfmappe</h1></div>
+</header>
+<main>
+<p><a href="https://bs1-et.github.io/TFE1/el.html">🏠 TFE 1 · Elektrotechnik</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/">📘 Methoden</a></p>
+<div class="intro"><b>Ihr Auftrag:</b> Prüfung von Ladepunkt 2 am Übungsboard durchführen, ein fremdes Protokoll auditieren, Anlage und Fahrzeug übergeben. <b>Übungsprotokolle sind kein gültiger Prüfnachweis.</b> Ihr Fortschritt wird nur in diesem Browser gespeichert.</div>
+<div class="ki"><b>Hinweis zu KI-Werkzeugen:</b> Geben Sie in KI-Werkzeugen keine personenbezogenen Daten ein (Namen, Fotos von Personen, Noten). Prüfen Sie jede KI-Antwort mit Infoblatt, Tabellenbuch oder Messung. Die Verantwortung für Ihr Ergebnis bleibt bei Ihnen.</div>
+<div class="board">
+<div class="st" id="s0"><div class="nr">0</div><div class="tag">Start</div><h2>Abnahme Ladepunkt 2</h2><ul><li><a target="_blank" rel="noopener" href="pdf/810_EL_Leitsituation-Wallbox-Pruefung_27.pdf">Leitsituation</a></li><li><a target="_blank" rel="noopener" href="pdf/878_EL_Pruefprotokoll-Uebergabe_27.pdf">Vorlage Prüfprotokoll</a></li><li><a target="_blank" rel="noopener" href="pdf/890_EL_Hilfekarten_27.pdf">Hilfekarten</a></li></ul></div>
+<div class="st" id="w34"><div class="nr">1</div><div class="tag">Woche 34</div><h2>Besichtigen, Messen ohne Spannung</h2><ul><li><a target="_blank" rel="noopener" href="pdf/820_EL_Infoblatt-Pruefablauf_27.pdf">Infoblatt Prüfablauf</a></li><li><a target="_blank" rel="noopener" href="pdf/821_EL_Pruefplan-Messen-spannungsfrei_27.pdf">Prüfplan</a></li></ul><p><button onclick="starte('t34')">Test starten</button></p><span class="badge" id="b_t34">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w34" onchange="stempel('w34')"> Labornachweis unterschrieben</label></div>
+<div class="st" id="w35"><div class="nr">2</div><div class="tag">Woche 35</div><h2>Messen mit Spannung und Audit</h2><ul><li><a target="_blank" rel="noopener" href="pdf/830_EL_Infoblatt-Messen-Spannung_27.pdf">Infoblatt Messen, Audit</a></li><li><a target="_blank" rel="noopener" href="pdf/831_EL_Pruefung-Audit_27.pdf">Prüfung und Audit</a></li></ul><p><button onclick="starte('t35')">Test starten</button></p><span class="badge" id="b_t35">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w35" onchange="stempel('w35')"> Labornachweis unterschrieben</label></div>
+<div class="st" id="w36"><div class="nr">3</div><div class="tag">Woche 36</div><h2>Geräteprüfung und Übergabe</h2><ul><li><a target="_blank" rel="noopener" href="pdf/840_EL_Infoblatt-Geraetepruefung_27.pdf">Infoblatt Geräteprüfung</a></li><li><a target="_blank" rel="noopener" href="pdf/841_EL_Geraetepruefung-Uebergabe_27.pdf">Geräteprüfung</a></li></ul><p><button onclick="starte('t36')">Test starten</button></p><span class="badge" id="b_t36">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w36" onchange="stempel('w36')"> Labornachweis unterschrieben</label></div>
+<div class="st" id="si"><div class="nr">★</div><div class="tag">Woche 36</div><h2>Vorbereitung auf die Schulaufgabe</h2><ul><li><a target="_blank" rel="noopener" href="pdf/885_EL_Lernkarten_27.pdf">Lernkarten</a></li><li><a target="_blank" rel="noopener" href="pdf/891_EL_Punktmatrix_27.pdf">Punktmatrix</a></li></ul><p><a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#teamarbeit">Teamarbeit</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#feedback">Feedback</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#selbstreflexion">Selbstreflexion</a></p></div>
+</div>
+<div id="quiz"></div>
+</main>
+<footer><span>EL · LG 4 · Prüfen und Übergeben · zu LS EL 9</span><span>index.html · Rotmaintal E-Umbau und alle Personen sind frei erfunden</span></footer>
+<script>
+const K="tfe1-el-09-wallbox-pruefung-k27_", TESTS={"t34": {"titel": "Test 1 – Prüfen ohne Spannung", "fragen": [{"k": "IA3", "t": "Schutzleiter 35 m, 6 mm², γ = 56. Widerstand in Ω? (3 Nachkommastellen)", "num": 0.104, "tol": 0.002, "u": "Ω", "e": "35 / (56 · 6) = 0,104 Ω."}, {"k": "IA1", "t": "Womit beginnt jede Prüfung?", "o": ["Isolationsmessung", "Besichtigen", "RCD-Prüftaste"], "r": [1], "e": "Sichtbare Mängel findet man vor jeder Messung."}, {"k": "IA3", "t": "Isolation 0,7 MΩ in der 230/400-V-Anlage. Bewertung?", "o": ["in Ordnung", "Mangel, mindestens 1 MΩ nötig", "nur bei Regen ein Mangel"], "r": [1], "e": "Vorher darf nicht eingeschaltet werden."}, {"k": "IA2", "t": "Warum misst man den Schutzleiter vor dem Einschalten?", "o": ["weil es schneller geht", "weil ohne ihn ein Fehler nicht abgeschaltet wird", "weil das Gerät sonst nicht lädt"], "r": [1], "e": "Er ist Teil der Fehlerschleife."}], "gate": true}, "t35": {"titel": "Test 2 – Prüfen mit Spannung", "fragen": [{"k": "IA3", "t": "C10: Grenze der Schleifenimpedanz für den Messwert (2/3) in Ω? (2 Nachkommastellen)", "num": 1.53, "tol": 0.02, "u": "Ω", "e": "I_a = 100 A, 2/3 · 2,3 Ω = 1,53 Ω."}, {"k": "IC2", "t": "Schutzleiter 0,9 Ω, Schleifenimpedanz 0,6 Ω. Was fällt auf?", "o": ["alles in Ordnung", "die Werte widersprechen sich", "die RCD ist defekt"], "r": [1], "e": "Die Schleife enthält den Schutzleiter und muss größer sein."}, {"k": "IA3", "t": "RCD 30 mA löst bei 12 mA Wechselfehlerstrom aus. Bewertung?", "o": ["sehr gut, je früher desto besser", "zu empfindlich, darf erst ab 15 mA", "RCD Typ B nötig"], "r": [1], "e": "Zulässig ist der Bereich 15 bis 30 mA."}, {"k": "IA2", "t": "Prüfadapter auf Zustand B. Was erwarten Sie am Stecker?", "o": ["Netzspannung", "keine Netzspannung", "12 V Gleichspannung am Außenleiter"], "r": [1], "e": "Eingeschaltet wird erst in Zustand C."}], "gate": true}, "t36": {"titel": "Test 3 – Geräteprüfung und Übergabe", "fragen": [{"k": "IA3", "t": "Verlängerung 15 m, 1,5 mm². Grenzwert Schutzleiter in Ω? (1 Nachkommastelle)", "num": 0.5, "tol": 0.01, "u": "Ω", "e": "10 m mehr als 5 m: zwei angefangene Stücke, 0,3 + 0,2 = 0,5 Ω."}, {"k": "IA1", "t": "Welche Norm gilt für die Prüfung eines Geräts nach einer Reparatur?", "o": ["DIN VDE 0100-600", "DIN EN 50678 (VDE 0701)", "DIN VDE 0100-722"], "r": [1], "e": "Für Wiederholungsprüfungen gilt DIN EN 50699 (VDE 0702)."}, {"k": "IA3", "t": "Mindest-Isolationswiderstand bei Schutzklasse II?", "o": ["0,3 MΩ", "1 MΩ", "2 MΩ"], "r": [2], "e": "Ohne Schutzleiter gelten strengere Werte."}, {"k": "IC3", "t": "Der Kunde sieht im Serienfahrzeug die Meldung „Isolationsfehler“. Ihr Rat?", "o": ["weiterfahren bis zum nächsten Service", "sicher anhalten und die Werkstatt rufen", "Batterie abklemmen"], "r": [1], "e": "Ein zweiter Fehler würde zum Kurzschluss führen."}], "gate": true}}, ST=[{"id": "s0", "lock": null, "test": null}, {"id": "w34", "lock": null, "test": "t34"}, {"id": "w35", "lock": null, "test": "t35"}, {"id": "w36", "lock": null, "test": "t36"}, {"id": "si", "lock": null, "test": null}];
+function lies(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}}
+function schreib(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function stand(){
+  for(const id in TESTS){const r=lies(id);const b=document.getElementById('b_'+id);if(!b)continue;
+    if(r){b.textContent=(TESTS[id].gate?(r.p>=80?'bestanden':'nicht bestanden')+' – ':'bearbeitet – ')+r.p+' %';if(!TESTS[id].gate||r.p>=80)b.classList.add('ok');}}
+  for(const s of ST){const el=document.getElementById(s.id);if(!el)continue;
+    if(s.lock){const r=lies(s.lock);if(r&&r.p>=80)el.classList.remove('locked');else el.classList.add('locked');}
+    let fertig=false;if(s.test){const r=lies(s.test);fertig=r&&(r.p>=80||!TESTS[s.test].gate);}
+    const c=document.getElementById('c_'+s.id);if(c){c.checked=!!lies('c_'+s.id);if(c.checked)fertig=true;}
+    el.classList.toggle('done',!!fertig);}
+}
+function stempel(id){schreib('c_'+id,document.getElementById('c_'+id).checked);stand();}
+function starte(id){
+  const s=ST.find(x=>x.test===id);if(s){const el=document.getElementById(s.id);if(el&&el.classList.contains('locked'))return;}
+  const T=TESTS[id],q=document.getElementById('quiz');let h='<h2>'+T.titel+'</h2>';
+  T.fragen.forEach((f,i)=>{h+='<div class="frage"><b>'+(i+1)+'. '+f.t+'</b> <span class="koord">('+f.k+')</span><br>';
+    if(f.num!==undefined)h+='<input type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl, z. B. 12,5" id="f'+i+'"> '+(f.u||'');
+    else f.o.forEach((o,j)=>h+='<label><input type="'+(f.multi?'checkbox':'radio')+'" name="f'+i+'" value="'+j+'"> '+o+'</label>');
+    h+='<div class="fb" id="fb'+i+'"></div></div>';});
+  h+='<p><button onclick="werte(\''+id+'\')">Auswerten</button> <button class="sek" onclick="document.getElementById(\'quiz\').style.display=\'none\'">Schließen</button></p><div id="erg"></div>';
+  q.innerHTML=h;q.style.display='block';q.scrollIntoView({behavior:'smooth'});
+}
+function werte(id){
+  const T=TESTS[id];let ok=0;const k={};
+  T.fragen.forEach((f,i)=>{let r;
+    if(f.num!==undefined){const v=parseFloat((document.getElementById('f'+i).value||'').replace(',','.'));r=!isNaN(v)&&Math.abs(v-f.num)<=f.tol;}
+    else{const sel=[...document.querySelectorAll('input[name=f'+i+']:checked')].map(x=>+x.value).sort().join();r=sel===f.r.slice().sort().join();}
+    if(r)ok++;k[f.k]=k[f.k]||[0,0];k[f.k][1]++;if(r)k[f.k][0]++;
+    const fb=document.getElementById('fb'+i);fb.className='fb '+(r?'r':'f');fb.textContent=(r?'Richtig. ':'Nicht richtig. ')+f.e;});
+  const p=Math.round(ok/T.fragen.length*100);const alt=lies(id);if(!alt||p>=alt.p)schreib(id,{p:p,t:Date.now()});
+  let h='<p><b>Ergebnis: '+ok+' von '+T.fragen.length+' ('+p+' %)'+(T.gate?(p>=80?' – bestanden.':' – noch nicht bestanden. Fehler nacharbeiten und erneut versuchen.'):'')+'</b></p>';
+  h+='<table class="ausw"><tr><th>Koordinate</th><th>richtig</th></tr>';for(const x in k)h+='<tr><td>'+x+'</td><td>'+k[x][0]+' / '+k[x][1]+'</td></tr>';h+='</table>';
+  document.getElementById('erg').innerHTML=h;stand();
+}
+
+
+
+stand();
+</script>
+</body>
+</html>
